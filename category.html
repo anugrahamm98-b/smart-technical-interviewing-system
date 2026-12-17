@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Select Interview Category</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <div class="category-container">
+
+        <div class="category-card">
+
+            <h1>Select Interview Category</h1>
+
+            <p>
+                Choose the skill you want to practice.
+                Questions will be based on your selected category.
+            </p>
+
+            <form action="{{ url_for('start_interview') }}" method="POST">
+
+                <label for="category">
+                    Choose Category
+                </label>
+
+                <select name="category" id="category" required>
+
+                    <option value="">
+                        -- Select Category --
+                    </option>
+
+                    {% for category in categories %}
+                        <option value="{{ category }}">
+                            {{ category }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit">
+                    START INTERVIEW
+                </button>
+
+            </form>
+
+            <br>
+
+            <a href="{{ url_for('dashboard') }}">
+                ← Back to Dashboard
+            </a>
+
+        </div>
+
+    </div>
+
+</body>
+</html>

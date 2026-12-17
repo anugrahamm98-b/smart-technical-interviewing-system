@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Technical Interview</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ================= HEADER ================= -->
+
+<header>
+
+    <div class="logo">
+        SMART INTERVIEW
+    </div>
+
+    <nav>
+
+        <a href="/dashboard">
+            DASHBOARD
+        </a>
+
+        <a href="/questions">
+            QUESTIONS
+        </a>
+
+        <a href="/logout">
+            LOGOUT
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<!-- ================= INTERVIEW PAGE ================= -->
+
+<main class="interview-page">
+
+
+    {% if question %}
+
+
+        <!-- Interview Heading -->
+
+        <div class="interview-heading">
+
+            <p class="section-label">
+                TECHNICAL INTERVIEW
+            </p>
+
+            <h1>
+                Answer the Question
+            </h1>
+
+            <p>
+                Read the question carefully and provide
+                your technical answer.
+            </p>
+
+        </div>
+
+
+
+        <!-- Interview Card -->
+
+        <div class="interview-card">
+
+
+            <!-- Question Information -->
+
+            <div class="question-info">
+
+
+                <span class="category">
+
+                    {{ question.category }}
+
+                </span>
+
+
+                <span class="difficulty
+                    {% if question.difficulty == 'Easy' %}
+                        easy
+                    {% elif question.difficulty == 'Medium' %}
+                        medium
+                    {% else %}
+                        hard
+                    {% endif %}
+                ">
+
+                    {{ question.difficulty }}
+
+                </span>
+
+
+            </div>
+
+
+
+            <!-- Question -->
+
+            <div class="question-section">
+
+
+                <p class="question-label">
+                    INTERVIEW QUESTION
+                </p>
+
+
+                <h2>
+
+                    {{ question.question }}
+
+                </h2>
+
+
+            </div>
+
+
+
+            <!-- Answer Form -->
+
+            <form
+                action="/submit-answer"
+                method="POST"
+                class="answer-form"
+            >
+
+
+                <input
+                    type="hidden"
+                    name="question_id"
+                    value="{{ question.id }}"
+                >
+
+
+                <input
+                    type="hidden"
+                    name="question"
+                    value="{{ question.question }}"
+                >
+
+
+                <label for="answer">
+                    YOUR ANSWER
+                </label>
+
+
+                <textarea
+                    id="answer"
+                    name="answer"
+                    placeholder="Explain your answer clearly..."
+                    required
+                ></textarea>
+
+
+                <div class="interview-actions">
+
+
+                    <a
+                        href="/dashboard"
+                        class="secondary-btn"
+                    >
+                        EXIT INTERVIEW
+                    </a>
+
+
+                    <button
+                        type="submit"
+                        class="primary-btn"
+                    >
+                        SUBMIT ANSWER
+                    </button>
+
+
+                </div>
+
+
+            </form>
+
+
+        </div>
+          
+                <!-- ================= ANSWER RESULT ================= -->
+
+        {% if result %}
+
+            <div class="answer-result">
+
+                <h2>Answer Evaluation</h2>
+
+                {% if result == "Correct" %}
+
+                    <div class="result-correct">
+                        ✅ Correct
+                    </div>
+
+                {% elif result == "Partially Correct" %}
+
+                    <div class="result-partial">
+                        🟡 Partially Correct
+                    </div>
+
+                {% else %}
+
+                    <div class="result-incorrect">
+                        ❌ Incorrect
+                    </div>
+
+                {% endif %}
+
+
+                {% if score is not none %}
+
+                    <p class="score">
+                        <strong>Score:</strong>
+                        {{ score }}%
+                    </p>
+
+                {% endif %}
+
+
+                {% if matched_keywords %}
+
+                    <div class="matched-keywords">
+
+                        <h3>Matched Keywords</h3>
+
+                        <ul>
+
+                            {% for keyword in matched_keywords %}
+
+                                <li>✓ {{ keyword }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    </div>
+
+                {% endif %}
+                <!-- ================= NEXT QUESTION ================= -->
+
+                <div class="next-question-action">
+
+                     <a
+                        href="{{ url_for('next_question') }}"
+                        class="primary-btn"
+                    >
+                        NEXT QUESTION
+                    </a>
+
+                </div>
+
+            </div>
+
+        {% endif %}
+
+    {% else %}
+
+
+        <!-- ================= NO QUESTION ================= -->
+
+        <div class="interview-card empty-interview">
+
+
+            {% if message %}
+
+                <div class="info-message">
+
+                    {{ message }}
+
+                </div>
+
+            {% else %}
+
+                <h1>
+                    No Question Available
+                </h1>
+
+                <p>
+                    There are currently no interview
+                    questions available.
+                </p>
+
+            {% endif %}
+
+
+            <a
+                href="/dashboard"
+                class="primary-btn"
+            >
+                RETURN TO DASHBOARD
+            </a>
+
+
+        </div>
+
+
+    {% endif %}
+
+
+
+</main>
+
+
+</body>
+
+</html>

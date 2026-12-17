@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Register
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="form-page">
+
+
+<!-- HEADER -->
+
+<header>
+
+    <div class="logo">
+
+        SMART INTERVIEW
+
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            HOME
+        </a>
+
+        <a href="/register">
+            REGISTER
+        </a>
+
+        <a href="/login">
+            LOGIN
+        </a>
+
+    </nav>
+
+</header>
+
+
+<!-- REGISTER FORM -->
+
+<div class="form-container">
+
+
+    <h1>
+        Create Account
+    </h1>
+
+
+    <p>
+
+        Register to access the Smart
+        Technical Interviewing System.
+
+    </p>
+
+
+    {% if message %}
+
+        <div class="error">
+
+            {{ message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+
+        <label>
+            Username
+        </label>
+
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter username"
+            required
+        >
+
+
+        <label>
+            Email
+        </label>
+
+
+        <input
+            type="email"
+            name="email"
+            placeholder="Enter email"
+            required
+        >
+
+
+        <label>
+            Password
+        </label>
+
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter password"
+            required
+        >
+
+
+        <label>
+            Confirm Password
+        </label>
+
+
+        <input
+            type="password"
+            name="confirm_password"
+            placeholder="Confirm password"
+            required
+        >
+
+
+        <button type="submit">
+
+            REGISTER
+
+        </button>
+
+
+    </form>
+
+
+    <p class="bottom-text">
+
+        Already have an account?
+
+        <a href="/login">
+            LOGIN
+        </a>
+
+    </p>
+
+
+</div>
+
+
+</body>
+
+</html>

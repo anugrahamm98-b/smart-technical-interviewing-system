@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test Result</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <section class="dashboard">
+        <div class="welcome-box">
+            <h1>Mock Test Result</h1>
+            <h2>Your Score: {{ score }} / {{ total }}</h2>
+            <h2>Percentage: {{ percentage }}%</h2>
+
+            {% if percentage >= 80 %}
+                <p>Excellent work! Keep practising.</p>
+            {% elif percentage >= 50 %}
+                <p>Good effort! Revise and practise more.</p>
+            {% else %}
+                <p>Keep learning. You can improve with practice.</p>
+            {% endif %}
+        </div>
+
+        <div class="dashboard-card">
+            <h2>Answer Review</h2>
+
+            {% for q in questions %}
+                {% set i = loop.index0 %}
+                <p><strong>Q{{ loop.index }}: {{ q.question }}</strong></p>
+                <p>Your answer:
+                    {{ user_answers[i] or "Not answered" }}
+                </p>
+                <p>Correct answer: {{ q.answer }}</p>
+                <hr>
+            {% endfor %}
+        </div>
+
+        <p>
+            <a class="btn" href="{{ url_for('mock_feedback') }}">
+                SUBMIT FEEDBACK
+            </a>
+        </p>
+
+        <p><a href="{{ url_for('my_mock_results') }}">View My Test History</a></p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </section>
+</body>
+</html>

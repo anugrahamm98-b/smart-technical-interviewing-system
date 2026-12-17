@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Feedback</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">SMART INTERVIEW</div>
+    <nav>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/logout">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="interview-page">
+    <div class="interview-card">
+        <h1>Interview Feedback</h1>
+        <p>Tell us about your interview experience.</p>
+
+        {% if message %}
+            <p class="info-message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/feedback" method="POST" class="answer-form">
+
+            <label for="rating">Overall Rating</label>
+            <select id="rating" name="rating" required>
+                <option value="">Select rating</option>
+                <option value="1">1 - Poor</option>
+                <option value="2">2 - Fair</option>
+                <option value="3">3 - Good</option>
+                <option value="4">4 - Very Good</option>
+                <option value="5">5 - Excellent</option>
+            </select>
+
+            <label for="difficulty">Question Difficulty</label>
+            <select id="difficulty" name="difficulty" required>
+                <option value="">Select difficulty</option>
+                <option value="Easy">Easy</option>
+                <option value="Medium">Medium</option>
+                <option value="Hard">Hard</option>
+            </select>
+
+            <label for="comments">Comments</label>
+            <textarea
+                id="comments"
+                name="comments"
+                placeholder="Share your suggestions..."
+                required
+            ></textarea>
+
+            <button type="submit" class="primary-btn">
+                SUBMIT FEEDBACK
+            </button>
+        </form>
+
+        <p>
+            <a href="/dashboard">Return to Dashboard</a>
+        </p>
+    </div>
+</main>
+
+</body>
+</html>

@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | Smart Interview</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="admin-body">
+
+<header class="admin-header">
+    <a href="/admin/dashboard" class="admin-logo">
+        <span class="logo-mark">SI</span>
+        <span>SMART <strong>INTERVIEW</strong></span>
+    </a>
+
+    <nav class="admin-nav">
+        <a href="/admin/dashboard">Dashboard</a>
+        <a href="/admin-logout" class="logout-link">Logout ↗</a>
+    </nav>
+</header>
+
+{% set current_view = request.args.get('view', 'home') %}
+
+<main class="admin-dashboard">
+
+    {% if current_view == 'home' %}
+
+    <!-- MAIN DASHBOARD -->
+    <section class="admin-heading">
+        <div>
+            <p class="section-label">ADMINISTRATION / OVERVIEW</p>
+            <h1>Admin Dashboard</h1>
+            <p class="admin-subtitle">
+                Manage questions and review student activities.
+            </p>
+        </div>
+
+        <div class="admin-welcome">
+            <span class="welcome-icon">✦</span>
+            <div>
+                <strong>Administrator</strong>
+                <small>System management</small>
+            </div>
+        </div>
+    </section>
+
+    {% if message %}
+        <div class="success admin-message">{{ message }}</div>
+    {% endif %}
+
+    <!-- QUESTION SUMMARY -->
+    <section class="admin-summary admin-summary-single">
+        <div class="summary-card">
+            <div class="summary-icon questions-icon">Q</div>
+            <div>
+                <p>Total Questions</p>
+                <h2>{{ questions|length }}</h2>
+                <small>Questions in your interview bank</small>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOUR MODULE CARDS -->
+    <section class="admin-option-grid" style="display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 24px !important;"></section>
+
+        <a href="/admin/dashboard?view=add_question"
+           class="admin-module-card">
+            <span class="panel-icon">＋</span>
+            <div>
+                <h3>Add Question</h3>
+                <p>Add a new interview question to the system.</p>
+            </div>
+            <span class="module-arrow">→</span>
+        </a>
+
+        <a href="/admin/dashboard?view=student_feedback"
+           class="admin-module-card">
+            <span class="panel-icon feedback-icon">★</span>
+            <div>
+                <h3>Student Feedback</h3>
+                <p>View feedback submitted by interview participants.</p>
+            </div>
+            <span class="module-arrow">→</span>
+        </a>
+
+        <a href="/admin/dashboard?view=mock_feedback"
+           class="admin-module-card">
+            <span class="panel-icon feedback-icon">★</span>
+            <div>
+                <h3>Mock Test Feedback</h3>
+                <p>Review feedback submitted after mock tests.</p>
+            </div>
+            <span class="module-arrow">→</span>
+        </a>
+
+        <a href="/admin/dashboard?view=manage_questions"
+           class="admin-module-card">
+            <span class="panel-icon">☷</span>
+            <div>
+                <h3>Manage Questions</h3>
+                <p>Filter, view and delete interview questions.</p>
+            </div>
+            <span class="module-arrow">→</span>
+        </a>
+
+    </section>
+
+    {% else %}
+
+    <!-- SUBPAGE HEADING AND BACK BUTTON -->
+    <section class="admin-subpage-heading">
+        <a href="/admin/dashboard" class="admin-back-btn">
+            ← Back to Dashboard
+        </a>
+
+        {% if current_view == 'add_question' %}
+            <p class="section-label">QUESTION BANK / ADD</p>
+            <h1>Add Interview Question</h1>
+            <p class="admin-subtitle">
+                Enter the details to add a question to your interview bank.
+            </p>
+
+        {% elif current_view == 'student_feedback' %}
+            <p class="section-label">FEEDBACK / STUDENTS</p>
+            <h1>Student Feedback</h1>
+            <p class="admin-subtitle">
+                Review feedback submitted by interview participants.
+            </p>
+
+        {% elif current_view == 'mock_feedback' %}
+            <p class="section-label">FEEDBACK / MOCK TESTS</p>
+            <h1>Mock Test Feedback</h1>
+            <p class="admin-subtitle">
+                Review feedback submitted after mock tests.
+            </p>
+
+        {% elif current_view == 'manage_questions' %}
+            <p class="section-label">QUESTION BANK / MANAGEMENT</p>
+            <h1>Manage Questions</h1>
+            <p class="admin-subtitle">
+                Filter questions by category and manage your question bank.
+            </p>
+        {% endif %}
+    </section>
+
+
+    <!-- ADD QUESTION PAGE -->
+    {% if current_view == 'add_question' %}
+
+    <section class="admin-page-panel">
+        <form action="/admin/add-question"
+              method="POST"
+              class="admin-question-form">
+
+            <div class="admin-form-grid">
+
+                <div class="form-group">
+                    <label for="category">Category</label>
+                    <input type="text" id="category" name="category"
+                           placeholder="Example: Python" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="difficulty">Difficulty</label>
+                    <select id="difficulty" name="difficulty" required>
+                        <option value="">Select difficulty</option>
+                        <option value="Easy">Easy</option>
+                        <option value="Medium">Medium</option>
+                        <option value="Hard">Hard</option>
+                    </select>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="question">Interview Question</label>
+                    <textarea id="question" name="question"
+                              placeholder="Enter the interview question"
+                              rows="4" required></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="expected_answer">Expected Answer</label>
+                    <textarea id="expected_answer" name="expected_answer"
+                              placeholder="Enter the expected answer"
+                              rows="5" required></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="keywords">Keywords</label>
+                    <input type="text" id="keywords" name="keywords"
+                           placeholder="variable, storage, value, memory"
+                           required>
+                    <small>Separate keywords with commas.</small>
+                </div>
+
+            </div>
+
+            <button type="submit" class="primary-btn admin-add-btn">
+                ＋ Add Question
+            </button>
+        </form>
+    </section>
+
+    {% endif %}
+
+
+    <!-- STUDENT FEEDBACK PAGE -->
+    {% if current_view == 'student_feedback' %}
+
+    <section class="admin-page-panel">
+
+        {% if feedbacks %}
+            <div class="feedback-list">
+
+                {% for feedback in feedbacks %}
+                <article class="feedback-card">
+
+                    <div class="feedback-top">
+                        <div class="student-avatar">
+                            {{ (feedback.username or 'S')[0]|upper }}
+                        </div>
+
+                        <div class="feedback-student">
+                            <h3>{{ feedback.username }}</h3>
+                            <p>Interview participant</p>
+                        </div>
+
+                        <div class="feedback-rating">
+                            <span>★</span> {{ feedback.rating }}/5
+                        </div>
+                    </div>
+
+                    <div class="feedback-details">
+                        <div class="feedback-detail">
+                            <span>Difficulty</span>
+                            <strong>{{ feedback.difficulty or 'Not specified' }}</strong>
+                        </div>
+
+                        <div class="feedback-detail">
+                            <span>Submitted</span>
+                            <strong>{{ feedback.created_at or 'Not available' }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="feedback-comment">
+                        <span>Student comments</span>
+                        <p>{{ feedback.comments or 'No comments provided.' }}</p>
+                    </div>
+
+                </article>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="admin-empty-state">
+                <span>✉</span>
+                <h3>No feedback yet</h3>
+                <p>Student feedback will appear here after it is submitted.</p>
+            </div>
+        {% endif %}
+
+    </section>
+    {% endif %}
+
+
+    <!-- MOCK TEST FEEDBACK PAGE -->
+    {% if current_view == 'mock_feedback' %}
+
+    <section class="admin-page-panel">
+
+        {% if mock_feedbacks %}
+            <div class="feedback-list">
+
+                {% for feedback in mock_feedbacks %}
+                <article class="feedback-card">
+
+                    <div class="feedback-top">
+                        <div class="student-avatar">
+                            {{ (feedback.username or 'S')[0]|upper }}
+                        </div>
+
+                        <div class="feedback-student">
+                            <h3>{{ feedback.username }}</h3>
+                            <p>Mock Test Participant</p>
+                        </div>
+
+                        <div class="feedback-rating">
+                            <span>★</span> {{ feedback.rating }}/5
+                        </div>
+                    </div>
+
+                    <div class="feedback-comment">
+                        <span>Student comments</span>
+                        <p>{{ feedback.comments or 'No comments provided.' }}</p>
+                    </div>
+
+                    <small>
+                        Submitted: {{ feedback.submitted_at or 'Not available' }}
+                    </small>
+
+                </article>
+                {% endfor %}
+
+            </div>
+        {% else %}
+            <div class="admin-empty-state">
+                <span>✉</span>
+                <h3>No mock test feedback yet</h3>
+                <p>Submitted mock test feedback will appear here.</p>
+            </div>
+        {% endif %}
+
+    </section>
+    {% endif %}
+
+
+    <!-- MANAGE QUESTIONS PAGE -->
+    {% if current_view == 'manage_questions' %}
+
+    <section class="admin-page-panel">
+
+        <form action="/admin/dashboard"
+              method="GET"
+              class="admin-question-form">
+
+            <input type="hidden" name="view" value="manage_questions">
+
+            <div class="form-group">
+                <label for="manage_category">Select Category</label>
+
+                <select id="manage_category" name="category">
+                    <option value="">All Categories</option>
+
+                    {% for category_name in categories %}
+                    <option value="{{ category_name }}"
+                        {% if selected_category == category_name %}
+                            selected
+                        {% endif %}>
+                        {{ category_name }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <button type="submit" class="primary-btn">
+                Show Questions
+            </button>
+
+        </form>
+
+        <div class="count-badge">
+            {{ questions|length }} questions found
+        </div>
+
+        {% if questions %}
+
+        <div class="managed-question-list">
+
+            {% for question in questions %}
+            <article class="managed-question">
+
+                <div class="managed-question-content">
+
+                    <div class="question-meta">
+                        <span class="question-number">
+                            QUESTION {{ "%02d"|format(question.id) }}
+                        </span>
+
+                        <span class="category-pill">
+                            {{ question.category }}
+                        </span>
+
+                        <span class="difficulty-pill
+                            {% if question.difficulty == 'Easy' %}
+                                easy-pill
+                            {% elif question.difficulty == 'Medium' %}
+                                medium-pill
+                            {% else %}
+                                hard-pill
+                            {% endif %}">
+                            {{ question.difficulty }}
+                        </span>
+                    </div>
+
+                    <h3>{{ question.question }}</h3>
+
+                    {% if question.expected_answer %}
+                    <div class="question-extra">
+                        <strong>Expected Answer</strong>
+                        <p>{{ question.expected_answer }}</p>
+                    </div>
+                    {% endif %}
+
+                    {% if question.keywords %}
+                    <div class="question-extra">
+                        <strong>Keywords</strong>
+                        <p>{{ question.keywords }}</p>
+                    </div>
+                    {% endif %}
+
+                </div>
+
+                <a href="/admin/delete-question/{{ question.id }}?category={{ selected_category|urlencode }}&view=manage_questions"
+                   class="admin-delete-btn"
+                   onclick="return confirm('Are you sure you want to delete this question?');">
+                    Delete
+                </a>
+
+            </article>
+            {% endfor %}
+
+        </div>
+
+        {% else %}
+        <div class="admin-empty-state">
+            <h3>No questions in this category</h3>
+            <p>Select another category or add a new question.</p>
+        </div>
+        {% endif %}
+
+    </section>
+    {% endif %}
+
+    {% endif %}
+
+    <footer class="admin-footer">
+        <p>Smart Interview System · Administration Panel</p>
+    </footer>
+
+</main>
+</body>
+</html>

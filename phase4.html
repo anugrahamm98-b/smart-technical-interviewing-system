@@ -1,0 +1,134 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Phase 4 - Algorithmic Problem Solving</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<header>
+    <div class="logo">SMART INTERVIEW</div>
+
+    <nav>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/questions">QUESTIONS</a>
+        <a href="/phase2">PHASE 2</a>
+        <a href="/phase3">PHASE 3</a>
+        <a href="/logout">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="interview-page">
+
+    <div class="interview-heading">
+        <p class="section-label">DATA STRUCTURES AND ALGORITHMS</p>
+        <h1>Phase 4 - Algorithmic Problem Solving</h1>
+        <p>Greedy Algorithm, Dynamic Programming and Backtracking.</p>
+    </div>
+
+    <!-- GREEDY ALGORITHM -->
+    <section class="interview-card">
+
+        <h2>1. Greedy Algorithm</h2>
+
+        <p>
+            Select non-overlapping interview practice activities
+            based on their finishing times.
+        </p>
+
+        <h3>Selected Activities</h3>
+
+        {% for activity in selected_activities %}
+            <div>
+                <strong>{{ activity.name }}</strong>
+                — Start: {{ activity.start }},
+                End: {{ activity.end }}
+            </div>
+        {% else %}
+            <p>No activities selected.</p>
+        {% endfor %}
+
+    </section>
+
+    <!-- DYNAMIC PROGRAMMING -->
+    <section class="interview-card">
+
+        <h2>2. Dynamic Programming - Question Selection</h2>
+
+        <p>
+            The system selects a combination of actual database
+            questions with the highest estimated score within
+            a time budget of {{ time_capacity }} units.
+        </p>
+
+        {% if selected_questions %}
+
+            {% for question in selected_questions %}
+                <div style="margin-bottom: 15px;">
+                    <strong>
+                        Question ID: {{ question.id }}
+                    </strong>
+                    <br>
+                    Category: {{ question.category }}
+                    <br>
+                    Difficulty: {{ question.difficulty }}
+                    <br>
+                    Estimated time: {{ question.time }}
+                    <br>
+                    Estimated points: {{ question.score }}
+                    <br>
+                    {{ question.question }}
+                </div>
+            {% endfor %}
+
+            <h3>
+                Total estimated points: {{ total_score }}
+            </h3>
+
+        {% else %}
+            <p>No questions are available in the database.</p>
+        {% endif %}
+
+    </section>
+
+    <!-- BACKTRACKING -->
+    <section class="interview-card">
+
+        <h2>3. Backtracking - N-Queens Puzzle</h2>
+
+        <p>
+            Place four queens on a 4 × 4 board so that no two
+            queens share a row, column or diagonal.
+        </p>
+
+        <h3>Solutions found: {{ queen_solutions|length }}</h3>
+
+        {% for board in queen_solutions %}
+
+            <h3>Solution {{ loop.index }}</h3>
+
+            <pre style="font-size: 18px; line-height: 1.5;">{% for row in board %}{{ row }}
+{% endfor %}</pre>
+
+        {% endfor %}
+
+    </section>
+
+    <div style="text-align:center; margin: 30px;">
+        <a href="/dashboard" class="primary-btn">
+            BACK TO DASHBOARD
+        </a>
+    </div>
+
+</main>
+
+</body>
+</html>

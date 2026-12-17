@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Admin Login
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body class="form-page">
+
+
+<header>
+
+    <div class="logo">
+        SMART INTERVIEW
+    </div>
+
+
+    <nav>
+
+        <a href="/">
+            HOME
+        </a>
+
+        <a href="/login">
+            USER LOGIN
+        </a>
+
+    </nav>
+
+</header>
+
+
+
+<div class="form-container admin-form">
+
+
+    <div class="admin-icon">
+        ADMIN
+    </div>
+
+
+    <h1>
+        Administrator Login
+    </h1>
+
+
+    <p>
+        Login to manage the Smart Technical
+        Interviewing System.
+    </p>
+
+
+    {% if message %}
+
+        <div class="error">
+
+            {{ message }}
+
+        </div>
+
+    {% endif %}
+
+
+    <form method="POST">
+
+
+        <label>
+            Admin Username
+        </label>
+
+
+        <input
+            type="text"
+            name="username"
+            placeholder="Enter admin username"
+            required
+        >
+
+
+        <label>
+            Admin Password
+        </label>
+
+
+        <input
+            type="password"
+            name="password"
+            placeholder="Enter admin password"
+            required
+        >
+
+
+        <button type="submit">
+
+            ADMIN LOGIN
+
+        </button>
+
+
+    </form>
+
+
+    <p class="bottom-text">
+
+        <a href="/">
+            ← Back to Home
+        </a>
+
+    </p>
+
+
+</div>
+
+
+</body>
+
+</html>

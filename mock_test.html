@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technical Mock Test</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            color: #172b4d;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 35px auto;
+            padding: 20px;
+        }
+
+        .header {
+            background: linear-gradient(120deg, #102b4e, #17629b);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin-top: 0;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 22px #00000012;
+        }
+
+        .question-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .timer {
+            background: #fee2e2;
+            color: #b91c1c;
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+
+        .timer.warning {
+            background: #b91c1c;
+            color: white;
+        }
+
+        .progress-track {
+            height: 8px;
+            background: #e2e8f0;
+            border-radius: 8px;
+            overflow: hidden;
+            margin: 22px 0;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 100%;
+            background: #0d9488;
+            transition: width 1s linear;
+        }
+
+        .question {
+            font-size: 21px;
+            line-height: 1.6;
+            margin: 25px 0;
+        }
+
+        .option {
+            display: block;
+            padding: 16px;
+            margin: 12px 0;
+            border: 1px solid #dbe3ed;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        .option:hover {
+            background: #eff6ff;
+            border-color: #17629b;
+        }
+
+        .option input {
+            margin-right: 12px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 25px;
+            gap: 12px;
+        }
+
+        button {
+            background: #17629b;
+            color: white;
+            border: none;
+            border-radius: 9px;
+            padding: 13px 24px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 15px;
+        }
+
+        button:hover {
+            background: #102b4e;
+        }
+
+        .note {
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                margin: 10px auto;
+                padding: 12px;
+            }
+
+            .question-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="container">
+
+    <div class="header">
+        <h1>Technical Mock Test</h1>
+        <p>Each question has 30 seconds. Choose one answer.</p>
+        <p>Questions and options are randomized for each attempt.</p>
+    </div>
+
+    <form id="mockForm" action="{{ url_for('submit_mock_test') }}"
+          method="POST">
+
+        {% for question in questions %}
+        <section class="question-card"
+                 data-question="{{ loop.index0 }}"
+                 style="display: none;">
+
+            <div class="question-top">
+                <h2>Question {{ loop.index }} of {{ questions|length }}</h2>
+                <div class="timer">
+                    Time left: <span class="seconds">30</span>s
+                </div>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-bar"></div>
+            </div>
+
+            <p><strong>Language:</strong> {{ question.language }}</p>
+
+            <div class="question">{{ question.question }}</div>
+
+            {% for option in question.options %}
+            <label class="option">
+                <input type="radio"
+                       name="q{{ loop.parent.index0 if false else question_index }}"
+                       value="{{ option }}">
+                {{ option }}
+            </label>
+            {% endfor %}
+
+            <div class="actions">
+                <span class="note">Unanswered questions count as incorrect.</span>
+
+                <button type="button" class="next-btn">
+                    {% if loop.last %}Submit Test{% else %}Next Question →{% endif %}
+                </button>
+            </div>
+        </section>
+        {% endfor %}
+
+    </form>
+</div>
+
+<script>
+    const form = document.getElementById("mockForm");
+    const cards = Array.from(
+        document.querySelectorAll(".question-card")
+    );
+
+    let current = 0;
+    let remaining = 30;
+    let timerId = null;
+
+    // Set correct radio input names: q0, q1, q2...
+    cards.forEach((card, index) => {
+        card.querySelectorAll('input[type="radio"]').forEach(input => {
+            input.name = "q" + index;
+        });
+    });
+
+    function showQuestion(index) {
+        if (timerId) {
+            clearInterval(timerId);
+        }
+
+        current = index;
+        remaining = 30;
+
+        cards.forEach((card, i) => {
+            card.style.display = i === current ? "block" : "none";
+        });
+
+        const card = cards[current];
+        const seconds = card.querySelector(".seconds");
+        const timer = card.querySelector(".timer");
+        const progress = card.querySelector(".progress-bar");
+
+        seconds.textContent = remaining;
+        timer.classList.remove("warning");
+        progress.style.width = "100%";
+
+        timerId = setInterval(() => {
+            remaining--;
+            seconds.textContent = remaining;
+            progress.style.width = (remaining / 30 * 100) + "%";
+
+            if (remaining <= 10) {
+                timer.classList.add("warning");
+            }
+
+            if (remaining <= 0) {
+                clearInterval(timerId);
+                advanceQuestion();
+            }
+        }, 1000);
+    }
+
+    function advanceQuestion() {
+        if (timerId) {
+            clearInterval(timerId);
+        }
+
+        if (current < cards.length - 1) {
+            showQuestion(current + 1);
+        } else {
+            form.requestSubmit();
+        }
+    }
+
+    cards.forEach(card => {
+        card.querySelector(".next-btn").addEventListener("click", () => {
+            advanceQuestion();
+        });
+    });
+
+    if (cards.length > 0) {
+        showQuestion(0);
+    }
+</script>
+</body>
+</html>

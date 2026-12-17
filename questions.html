@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Interview Questions</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+    <style>
+
+        .questions-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .page-description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #666;
+        }
+
+        .question-card {
+            background: white;
+            padding: 25px;
+            margin-bottom: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            border-left: 5px solid #4f46e5;
+        }
+
+        .question-number {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .category {
+            display: inline-block;
+            background: #eef2ff;
+            color: #4338ca;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .difficulty {
+            display: inline-block;
+            margin-left: 8px;
+            padding: 6px 12px;
+            border-radius: 20px;
+            background: #f3f4f6;
+            font-size: 13px;
+        }
+
+        .question-text {
+            font-size: 18px;
+            margin-top: 10px;
+            line-height: 1.6;
+        }
+
+        .empty-message {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+
+        .interview-button {
+            display: block;
+            width: fit-content;
+            margin: 30px auto;
+            padding: 12px 25px;
+            background: #4f46e5;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+    <div class="logo">
+        SMART INTERVIEW
+    </div>
+
+    <nav>
+
+        <a href="/dashboard">
+            DASHBOARD
+        </a>
+
+        <a href="/questions">
+            QUESTIONS
+        </a>
+
+        <a href="/start-interview">
+            INTERVIEW
+        </a>
+
+        <a href="/logout">
+            LOGOUT
+        </a>
+
+    </nav>
+
+</header>
+
+
+<div class="questions-container">
+
+    <h1 class="page-title">
+        Technical Interview Questions
+    </h1>
+
+    <p class="page-description">
+        Interview questions are managed using the Queue
+        data structure and stored in the MySQL database.
+    </p>
+
+
+    {% if questions %}
+
+        {% for question in questions %}
+
+            <div class="question-card">
+
+                <div class="question-number">
+                    Question ID: {{ question.id }}
+                </div>
+
+                <span class="category">
+                    {{ question.category }}
+                </span>
+
+                <span class="difficulty">
+                    Difficulty: {{ question.difficulty }}
+                </span>
+
+                <div class="question-text">
+                    {{ question.question }}
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+        <a href="/start-interview"
+           class="interview-button">
+            START INTERVIEW
+        </a>
+
+    {% else %}
+
+        <div class="empty-message">
+
+            <h2>No Interview Questions Available</h2>
+
+            <p>
+                The administrator has not added any interview
+                questions yet.
+            </p>
+
+        </div>
+
+    {% endif %}
+
+
+</div>
+
+
+</body>
+
+</html>

@@ -1,0 +1,121 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            SMART INTERVIEW
+        </div>
+
+        <nav>
+            <a href="/dashboard">DASHBOARD</a>
+            <a href="/questions">QUESTIONS</a>
+            <a href="{{ url_for('start_interview') }}">INTERVIEW</a>
+            <a href="/logout">LOGOUT</a>
+        </nav>
+    </header>
+
+    <!-- DASHBOARD -->
+    <section class="dashboard">
+
+        <!-- WELCOME SECTION -->
+        <div class="welcome-box">
+
+            <p>WELCOME TO</p>
+
+            <h1>Smart Technical Interviewing System</h1>
+
+            <p>Hello, {{ username }}</p>
+
+            {% if success %}
+                <div class="success">
+                    {{ success }}
+                </div>
+            {% endif %}
+
+            <a href="/select-category" class="btn">
+                START INTERVIEW
+            </a>
+
+        </div>
+
+        <!-- DASHBOARD CARDS -->
+        <div class="dashboard-cards">
+            <div class="dashboard-card">
+    <h2>Mock Test</h2>
+
+    <p>
+        Test your technical knowledge, check your score,
+        and submit feedback.
+    </p>
+
+    <a href="{{ url_for('mock_test') }}">
+        START MOCK TEST →
+    </a>
+</div>
+
+            <!-- CARD 1 -->
+            <div class="dashboard-card">
+                <h2>Interview Questions</h2>
+
+                <p>
+                    Explore technical questions available in the system.
+                </p>
+
+                <a href="/questions">VIEW QUESTIONS →</a>
+            </div>
+
+            <!-- CARD 2 -->
+            <div class="dashboard-card">
+                <h2>Start Interview</h2>
+
+                <p>
+                    Start your technical interview practice.
+                </p>
+
+                <a href="/select-category">START NOW →</a>
+            </div>
+
+            <!-- CARD 3 -->
+            <div class="dashboard-card">
+                <h2>Interview Practice</h2>
+
+                <p>
+                    Submit answers and store interview attempts using Stack.
+                </p>
+            </div>
+
+            <!-- CARD 4 -->
+            <div class="dashboard-card">
+                <h2>Resume Builder</h2>
+
+                <p>
+                    Create a professional resume or CV for job applications
+                    and internships.
+                </p>
+
+                <a href="/resume-builder">CREATE RESUME →</a>
+            </div>
+
+        </div>
+        <!-- END DASHBOARD CARDS -->
+
+    </section>
+    <!-- END DASHBOARD -->
+
+</body>
+
+</html>

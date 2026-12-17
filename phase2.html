@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Phase 2 - Smart Technical Interview</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SMART INTERVIEW
+    </div>
+
+    <nav>
+
+        <a href="/dashboard">
+            DASHBOARD
+        </a>
+
+        <a href="/questions">
+            QUESTIONS
+        </a>
+
+        <a href="/phase2">
+            PHASE 2
+        </a>
+
+        <a href="/logout">
+            LOGOUT
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="interview-page">
+
+    <div class="interview-heading">
+
+        <p class="section-label">
+            DATA STRUCTURES AND ALGORITHMS
+        </p>
+
+        <h1>
+            Phase 2 - Hierarchical and Graph Structures
+        </h1>
+
+        <p>
+            Binary Tree, Binary Search Tree and Graph
+            implementation.
+        </p>
+
+    </div>
+
+
+    <!-- ================= BINARY TREE ================= -->
+
+    <div class="interview-card">
+
+        <h2>1. Binary Tree</h2>
+
+        <p>
+            Binary Tree values:
+        </p>
+
+        <p>
+            {{ tree_values }}
+        </p>
+
+        <hr>
+
+        <h3>Preorder Traversal</h3>
+
+        <p>
+            {{ preorder }}
+        </p>
+
+        <h3>Inorder Traversal</h3>
+
+        <p>
+            {{ inorder }}
+        </p>
+
+        <h3>Postorder Traversal</h3>
+
+        <p>
+            {{ postorder }}
+        </p>
+
+    </div>
+
+
+    <!-- ================= BST ================= -->
+
+    <div class="interview-card">
+
+        <h2>2. Binary Search Tree</h2>
+
+        <p>
+            BST values:
+        </p>
+
+        <p>
+            {{ bst_values }}
+        </p>
+
+        <hr>
+
+        <h3>Inorder Traversal</h3>
+
+        <p>
+            {{ bst_inorder }}
+        </p>
+
+        <h3>BST Search</h3>
+
+        <p>
+            Searching for:
+            <strong>{{ search_value }}</strong>
+        </p>
+
+        {% if search_result %}
+
+            <p>
+                ✅ Value found in Binary Search Tree.
+            </p>
+
+        {% else %}
+
+            <p>
+                ❌ Value not found.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ================= GRAPH ================= -->
+
+    <div class="interview-card">
+
+        <h2>3. Graph</h2>
+
+        <p>
+            Graph representation using
+            <strong>Adjacency List</strong>
+        </p>
+
+        <hr>
+
+        <h3>Adjacency List</h3>
+
+        {% for vertex, neighbours in adjacency_list.items() %}
+
+            <p>
+                <strong>{{ vertex }}</strong>
+                →
+                {{ neighbours }}
+            </p>
+
+        {% endfor %}
+
+
+        <h3>BFS Traversal</h3>
+
+        <p>
+            {{ bfs_result }}
+        </p>
+
+    </div>
+
+
+    <div style="text-align:center; margin-top:30px;">
+
+        <a href="/dashboard"
+           class="primary-btn">
+
+            BACK TO DASHBOARD
+
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+
+</html>

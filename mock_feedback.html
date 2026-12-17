@@ -1,0 +1,54 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Test Feedback</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <section class="dashboard">
+        <div class="welcome-box">
+            {% if submitted %}
+                <h1>Thank You!</h1>
+                <p>Your feedback has been submitted successfully.</p>
+                <a class="btn" href="{{ url_for('my_mock_results') }}">
+                    VIEW MY SCORES
+                </a>
+                <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+            {% else %}
+                <h1>Mock Test Feedback</h1>
+                <p>Tell us about your mock test experience.</p>
+
+                <form method="POST">
+                    <label for="rating">Rate your experience (1–5)</label>
+                    <select id="rating" name="rating" required>
+                        <option value="">Select rating</option>
+                        <option value="1">1 - Poor</option>
+                        <option value="2">2 - Fair</option>
+                        <option value="3">3 - Good</option>
+                        <option value="4">4 - Very Good</option>
+                        <option value="5">5 - Excellent</option>
+                    </select>
+
+                    <p>
+                        <label for="comments">Your feedback</label>
+                    </p>
+                    <textarea id="comments"
+                              name="comments"
+                              rows="5"
+                              placeholder="Share your suggestions..."></textarea>
+
+                    <p>
+                        <button class="btn" type="submit">
+                            SUBMIT FEEDBACK
+                        </button>
+                    </p>
+                </form>
+            {% endif %}
+        </div>
+    </section>
+</body>
+</html>

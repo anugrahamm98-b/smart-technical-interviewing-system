@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resume Builder</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        .resume-form {
+            max-width: 900px;
+            margin: 30px auto;
+            padding: 30px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 8px 25px rgba(0,0,0,.08);
+        }
+        .resume-form h2 {
+            color: #0b2342;
+            margin-bottom: 20px;
+        }
+        .resume-fields {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+        }
+        .resume-fields label {
+            display: block;
+            font-weight: 600;
+            color: #17375e;
+            margin-bottom: 6px;
+        }
+        .resume-fields input,
+        .resume-fields textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 11px;
+            border: 1px solid #ccd5e0;
+            border-radius: 6px;
+            font: inherit;
+        }
+        .resume-fields textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        .resume-fields .full {
+            grid-column: 1 / -1;
+        }
+        .resume-submit {
+            margin-top: 22px;
+            padding: 13px 22px;
+            border: 0;
+            border-radius: 6px;
+            background: #129bd0;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        @media (max-width: 650px) {
+            .resume-fields { grid-template-columns: 1fr; }
+            .resume-fields .full { grid-column: auto; }
+            .resume-form { margin: 18px; padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+<header>
+    <div class="logo">SMART INTERVIEW</div>
+    <nav>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/resume-builder">RESUME BUILDER</a>
+        <a href="/logout">LOGOUT</a>
+    </nav>
+</header>
+
+<section class="dashboard">
+    <div class="welcome-box">
+        <p>CAREER DEVELOPMENT</p>
+        <h1>Professional Resume Builder</h1>
+        <p>Create your CV for job applications and internships.</p>
+    </div>
+
+    <form class="resume-form" method="POST"
+          action="{{ url_for('resume_builder') }}">
+        <h2>Personal Information</h2>
+
+        <div class="resume-fields">
+            <div>
+                <label for="full_name">Full Name *</label>
+                <input id="full_name" name="full_name" required>
+            </div>
+            <div>
+                <label for="email">Email *</label>
+                <input id="email" name="email" type="email" required>
+            </div>
+            <div>
+                <label for="phone">Phone Number</label>
+                <input id="phone" name="phone">
+            </div>
+            <div>
+                <label for="location">City</label>
+                <input id="location" name="location">
+            </div>
+            <div class="full">
+                <label for="linkedin">LinkedIn / Portfolio URL</label>
+                <input id="linkedin" name="linkedin" type="url">
+            </div>
+            <div class="full">
+                <label for="objective">Career Objective *</label>
+                <textarea id="objective" name="objective" required></textarea>
+            </div>
+        </div>
+
+        <h2 style="margin-top:28px">Education</h2>
+        <div class="resume-fields">
+            <div>
+                <label for="degree">Degree / Course *</label>
+                <input id="degree" name="degree" required>
+            </div>
+            <div>
+                <label for="college">College / University *</label>
+                <input id="college" name="college" required>
+            </div>
+            <div>
+                <label for="graduation">Graduation Year</label>
+                <input id="graduation" name="graduation">
+            </div>
+            <div>
+                <label for="marks">Percentage / CGPA</label>
+                <input id="marks" name="marks">
+            </div>
+            <div class="full">
+                <label for="skills">Technical Skills *</label>
+                <textarea id="skills" name="skills"
+                          placeholder="Python, Java, HTML, CSS, MySQL..." required></textarea>
+            </div>
+            <div class="full">
+                <label for="projects">Projects</label>
+                <textarea id="projects" name="projects"
+                          placeholder="Project name, technologies and what you developed"></textarea>
+            </div>
+            <div class="full">
+                <label for="experience">Internships / Work Experience</label>
+                <textarea id="experience" name="experience"></textarea>
+            </div>
+            <div class="full">
+                <label for="certifications">Certifications / Achievements</label>
+                <textarea id="certifications" name="certifications"></textarea>
+            </div>
+        </div>
+
+        <button class="resume-submit" type="submit">
+            Download Resume PDF
+        </button>
+    </form>
+</section>
+</body>
+</html>

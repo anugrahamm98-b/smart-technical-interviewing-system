@@ -1,0 +1,108 @@
+ 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question | Smart Interview</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fc;
+            color: #10264a;
+        }
+        header {
+            background: #0b1f3a;
+            color: white;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        header a { color: white; text-decoration: none; }
+        main { max-width: 900px; margin: 40px auto; padding: 20px; }
+        .panel {
+            background: white;
+            padding: 30px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px #dce3ef;
+        }
+        h1 { margin-top: 0; }
+        .field { margin-bottom: 20px; }
+        label { display: block; margin-bottom: 8px; font-weight: bold; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccd5e3;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+        button {
+            background: #345cf5;
+            color: white;
+            border: 0;
+            border-radius: 7px;
+            padding: 13px 20px;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .back { display: inline-block; margin-top: 20px; }
+        .message { margin-bottom: 15px; color: #176b43; }
+    </style>
+</head>
+<body>
+<header>
+    <strong>SI &nbsp; SMART INTERVIEW</strong>
+    <a href="/admin/dashboard">← Dashboard</a>
+</header>
+
+<main>
+    <div class="panel">
+        <h1>Add Interview Question</h1>
+        <p>Enter the details below to add a question to your question bank.</p>
+
+        {% if message %}
+        <p class="message">{{ message }}</p>
+        {% endif %}
+
+        <form action="/admin/add-question" method="POST">
+            <div class="field">
+                <label for="category">Category</label>
+                <input id="category" name="category" placeholder="Example: Python" required>
+            </div>
+
+            <div class="field">
+                <label for="difficulty">Difficulty</label>
+                <select id="difficulty" name="difficulty" required>
+                    <option value="">Select difficulty</option>
+                    <option value="Easy">Easy</option>
+                    <option value="Medium">Medium</option>
+                    <option value="Hard">Hard</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label for="question">Interview Question</label>
+                <textarea id="question" name="question" rows="3" required></textarea>
+            </div>
+
+            <div class="field">
+                <label for="expected_answer">Expected Answer</label>
+                <textarea id="expected_answer" name="expected_answer" rows="4" required></textarea>
+            </div>
+
+            <div class="field">
+                <label for="keywords">Keywords</label>
+                <input id="keywords" name="keywords" placeholder="variable, storage, value" required>
+            </div>
+
+            <button type="submit">＋ Add Question</button>
+        </form>
+
+        <a class="back" href="/admin/dashboard">← Back to Dashboard</a>
+    </div>
+</main>
+</body>
+</html>

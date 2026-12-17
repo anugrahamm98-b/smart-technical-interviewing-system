@@ -1,0 +1,37 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Mock Test History</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <section class="dashboard">
+        <div class="welcome-box">
+            <h1>My Mock Test History</h1>
+            <p>Review your previous mock test scores.</p>
+        </div>
+
+        {% if results %}
+            {% for result in results %}
+                <div class="dashboard-card" style="margin-bottom:20px;">
+                    <h2>Score: {{ result.score }} / {{ result.total_questions }}</h2>
+                    <p>Correct answers: {{ result.correct_answers }}</p>
+                    <p>Percentage: {{ result.percentage }}%</p>
+                    <p>Date: {{ result.taken_at }}</p>
+                </div>
+            {% endfor %}
+        {% else %}
+            <div class="dashboard-card">
+                <p>You have not completed any mock tests yet.</p>
+            </div>
+        {% endif %}
+
+        <p><a href="{{ url_for('mock_test') }}">Take Another Mock Test</a></p>
+        <p><a href="{{ url_for('dashboard') }}">Back to Dashboard</a></p>
+    </section>
+</body>
+</html>

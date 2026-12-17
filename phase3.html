@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Phase 3 - Searching and Sorting</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+<header>
+
+    <div class="logo">
+        SMART INTERVIEW
+    </div>
+
+    <nav>
+
+        <a href="/dashboard">
+            DASHBOARD
+        </a>
+
+        <a href="/questions">
+            QUESTIONS
+        </a>
+
+        <a href="/phase2">
+            PHASE 2
+        </a>
+
+        <a href="/phase3">
+            PHASE 3
+        </a>
+
+        <a href="/logout">
+            LOGOUT
+        </a>
+
+    </nav>
+
+</header>
+
+
+<main class="interview-page">
+
+    <!-- ==========================================
+         PAGE HEADING
+         ========================================== -->
+
+    <div class="interview-heading">
+
+        <p class="section-label">
+            DATA STRUCTURES AND ALGORITHMS
+        </p>
+
+        <h1>
+            Phase 3 - Searching and Sorting
+        </h1>
+
+        <p>
+            Linear Search, Binary Search and Sorting
+            Operations applied to interview questions.
+        </p>
+
+    </div>
+
+
+    <!-- ==========================================
+         1. SEARCHING OPERATIONS
+         ========================================== -->
+
+    <div class="interview-card">
+
+        <h2>
+            1. Searching Operations
+        </h2>
+
+        <hr>
+
+
+        <!-- LINEAR SEARCH -->
+
+        <h3>
+            Linear Search
+        </h3>
+
+        <p>
+            Linear Search checks each question ID
+            one by one.
+        </p>
+
+        <form action="/phase3" method="GET">
+
+            <input
+                type="number"
+                name="question_id"
+                placeholder="Enter Question ID"
+                required
+            >
+
+            <input
+                type="hidden"
+                name="search_type"
+                value="linear"
+            >
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                LINEAR SEARCH
+            </button>
+
+        </form>
+
+
+        {% if search_id and search_type == "linear" %}
+
+            {% if linear_result %}
+
+                <div class="info-message">
+
+                    <h3>
+                        ✅ Question Found
+                    </h3>
+
+                    <p>
+                        <strong>ID:</strong>
+                        {{ linear_result.id }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ linear_result.category }}
+                    </p>
+
+                    <p>
+                        <strong>Difficulty:</strong>
+                        {{ linear_result.difficulty }}
+                    </p>
+
+                    <p>
+                        <strong>Question:</strong>
+                        {{ linear_result.question }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    ❌ {{ search_message }}
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+
+        <hr>
+
+
+        <!-- BINARY SEARCH -->
+
+        <h3>
+            Binary Search
+        </h3>
+
+        <p>
+            Binary Search works on the sorted question IDs.
+        </p>
+
+        <form action="/phase3" method="GET">
+
+            <input
+                type="number"
+                name="question_id"
+                placeholder="Enter Question ID"
+                required
+            >
+
+            <input
+                type="hidden"
+                name="search_type"
+                value="binary"
+            >
+
+            <button
+                type="submit"
+                class="primary-btn"
+            >
+                BINARY SEARCH
+            </button>
+
+        </form>
+
+
+        {% if search_id and search_type == "binary" %}
+
+            {% if binary_result %}
+
+                <div class="info-message">
+
+                    <h3>
+                        ✅ Question Found Using Binary Search
+                    </h3>
+
+                    <p>
+                        <strong>ID:</strong>
+                        {{ binary_result.id }}
+                    </p>
+
+                    <p>
+                        <strong>Category:</strong>
+                        {{ binary_result.category }}
+                    </p>
+
+                    <p>
+                        <strong>Difficulty:</strong>
+                        {{ binary_result.difficulty }}
+                    </p>
+
+                    <p>
+                        <strong>Question:</strong>
+                        {{ binary_result.question }}
+                    </p>
+
+                </div>
+
+            {% else %}
+
+                <p>
+                    ❌ {{ search_message }}
+                </p>
+
+            {% endif %}
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ==========================================
+         2. SORTING OPERATIONS
+         ========================================== -->
+
+    <div class="interview-card">
+
+        <h2>
+            2. Sorting Operations
+        </h2>
+
+        <p>
+            Interview questions are sorted using
+            Bubble Sort and Insertion Sort based
+            on Question ID.
+        </p>
+
+        <hr>
+
+
+        <!-- BUBBLE SORT -->
+
+        <h3>
+            Bubble Sort
+        </h3>
+
+        {% if bubble_sorted_questions %}
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Question</th>
+                </tr>
+
+                {% for question in bubble_sorted_questions %}
+
+                <tr>
+
+                    <td>
+                        {{ question.id }}
+                    </td>
+
+                    <td>
+                        {{ question.category }}
+                    </td>
+
+                    <td>
+                        {{ question.difficulty }}
+                    </td>
+
+                    <td>
+                        {{ question.question }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <p>
+                No interview questions available.
+            </p>
+
+        {% endif %}
+
+
+        <hr>
+
+
+        <!-- INSERTION SORT -->
+
+        <h3>
+            Insertion Sort
+        </h3>
+
+        {% if insertion_sorted_questions %}
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Category</th>
+                    <th>Difficulty</th>
+                    <th>Question</th>
+                </tr>
+
+                {% for question in insertion_sorted_questions %}
+
+                <tr>
+
+                    <td>
+                        {{ question.id }}
+                    </td>
+
+                    <td>
+                        {{ question.category }}
+                    </td>
+
+                    <td>
+                        {{ question.difficulty }}
+                    </td>
+
+                    <td>
+                        {{ question.question }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <p>
+                No interview questions available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ==========================================
+         3. PERFORMANCE COMPARISON
+         ========================================== -->
+
+    <div class="interview-card">
+
+        <h2>
+            3. Basic Performance Comparison
+        </h2>
+
+        <table>
+
+            <tr>
+
+                <th>
+                    Algorithm
+                </th>
+
+                <th>
+                    Purpose
+                </th>
+
+                <th>
+                    Complexity
+                </th>
+
+            </tr>
+
+
+            {% for item in performance %}
+
+            <tr>
+
+                <td>
+                    {{ item.algorithm }}
+                </td>
+
+                <td>
+                    {{ item.purpose }}
+                </td>
+
+                <td>
+                    {{ item.complexity }}
+                </td>
+
+            </tr>
+
+            {% endfor %}
+
+        </table>
+
+    </div>
+
+
+    <!-- ==========================================
+         4. ACTUAL PROJECT DATA
+         ========================================== -->
+
+    <div class="interview-card">
+
+        <h2>
+            4. Interview Question Data
+        </h2>
+
+        <p>
+            These are the actual interview questions
+            stored in the MySQL database.
+        </p>
+
+        <hr>
+
+
+        {% if questions %}
+
+            <table>
+
+                <tr>
+
+                    <th>
+                        ID
+                    </th>
+
+                    <th>
+                        Category
+                    </th>
+
+                    <th>
+                        Difficulty
+                    </th>
+
+                    <th>
+                        Question
+                    </th>
+
+                </tr>
+
+
+                {% for question in questions %}
+
+                <tr>
+
+                    <td>
+                        {{ question.id }}
+                    </td>
+
+                    <td>
+                        {{ question.category }}
+                    </td>
+
+                    <td>
+                        {{ question.difficulty }}
+                    </td>
+
+                    <td>
+                        {{ question.question }}
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        {% else %}
+
+            <p>
+                No interview questions are available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <!-- ==========================================
+         BACK TO DASHBOARD
+         ========================================== -->
+
+    <div style="text-align:center; margin-top:30px;">
+
+        <a
+            href="/dashboard"
+            class="primary-btn"
+        >
+            BACK TO DASHBOARD
+        </a>
+
+    </div>
+
+
+</main>
+
+
+</body>
+
+</html>

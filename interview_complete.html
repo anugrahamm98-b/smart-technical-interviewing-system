@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Completed</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">SMART INTERVIEW</div>
+    <nav>
+        <a href="/dashboard">DASHBOARD</a>
+        <a href="/logout">LOGOUT</a>
+    </nav>
+</header>
+
+<main class="interview-page">
+    <div class="interview-card">
+
+        <div class="interview-heading">
+            <p class="section-label">INTERVIEW SUMMARY</p>
+            <h1>Congratulations!</h1>
+            <p>You have completed your technical interview.</p>
+        </div>
+
+        <div class="answer-result">
+            <h2>Your Final Score</h2>
+
+            <p class="score">
+                <strong>{{ total_score }}%</strong>
+            </p>
+
+            <p>
+                Questions completed: {{ answered_questions }}
+                out of {{ total_questions }}
+            </p>
+        </div>
+
+        <div class="interview-actions">
+            <a href="/feedback" class="primary-btn">
+                SUBMIT FEEDBACK
+            </a>
+
+            <a href="/dashboard" class="secondary-btn">
+                RETURN TO DASHBOARD
+            </a>
+        </div>
+
+    </div>
+</main>
+
+</body>
+</html>
